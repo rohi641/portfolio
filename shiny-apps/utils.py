@@ -5,8 +5,10 @@ Shared utilities for Shiny applications
 import pandas as pd
 from pathlib import Path
 import logging
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from dataclasses import dataclass
+import requests
+from datetime import datetime, timezone
 
 
 @dataclass
@@ -178,6 +180,145 @@ class AnalyticsEngine:
         except Exception as e:
             self.logger.error(f"Error filtering data: {e}")
             return df
+
+
+@dataclass
+class GitHubProject:
+    """Represents a GitHub project/repository"""
+    name: str
+    full_name: str
+    description: Optional[str]
+    language: Optional[str]
+    stars: int
+    forks: int
+    updated_at: datetime
+    html_url: str
+    topics: List[str]
+    homepage: Optional[str] = None
+
+    @property
+    def display_name(self) -> str:
+        """Get a clean display name for the project"""
+        return self.name.replace('-', ' ').replace('_', ' ').title()
+
+    @property
+    def last_updated_days(self) -> int:
+        """Get days since last update"""
+        now = datetime.now(timezone.utc)
+        updated = self.updated_at
+        if updated.tzinfo is None:
+            updated = updated.replace(tzinfo=timezone.utc)
+        return (now - updated).days
+
+
+class GitHubProjectManager:
+    """Manages GitHub project fetching and caching"""
+
+    def __init__(self, username: str, token: Optional[str] = None):
+        self.username = username
+        self.token = token
+        self.logger = logging.getLogger(__name__)
+        self._cache: Dict[str, List[GitHubProject]] = {}
+        self.base_url = "https://api.github.com"
+
+    def _get_headers(self) -> Dict[str, str]:
+        """Get headers for GitHub API requests"""
+        headers = {
+            'Accept': 'application/vnd.github.v3+json',
+            'User-Agent': 'Portfolio-Website/1.0'
+        }
+        if self.token:
+            headers['Authorization'] = f'token {self.token}'
+        return headers
+
+    def fetch_user_repos(self, use_cache: bool = True, max_repos: int = 10) -> List[GitHubProject]:
+        """
+        Fetch user's public repositories from GitHub
+
+        Args:
+            use_cache: Whether to use cached data
+            max_repos: Maximum number of repos to fetch (sorted by updated date)
+
+        Returns:
+            List of GitHubProject objects
+        """
+        cache_key = f"user_repos_{self.username}"
+
+        if use_cache and cache_key in self._cache:
+            self.logger.info(f"Using cached GitHub repos for {self.username}")
+            return self._cache[cache_key]
+
+        try:
+            url = f"{self.base_url}/users/{self.username}/repos"
+            params = {
+                'sort': 'updated',
+                'direction': 'desc',
+                'per_page': max_repos,
+                'type': 'public'
+            }
+
+            response = requests.get(url, headers=self._get_headers(), params=params, timeout=10)
+            response.raise_for_status()
+
+            repos_data = response.json()
+            projects = []
+
+            for repo in repos_data:
+                try:
+                    project = GitHubProject(
+                        name=repo['name'],
+                        full_name=repo['full_name'],
+                        description=repo.get('description'),
+                        language=repo.get('language'),
+                        stars=repo.get('stargazers_count', 0),
+                        forks=repo.get('forks_count', 0),
+                        updated_at=datetime.fromisoformat(repo['updated_at'].replace('Z', '+00:00')),
+                        html_url=repo['html_url'],
+                        topics=repo.get('topics', []),
+                        homepage=repo.get('homepage')
+                    )
+                    projects.append(project)
+                except (KeyError, ValueError) as e:
+                    self.logger.warning(f"Error parsing repo {repo.get('name', 'unknown')}: {e}")
+                    continue
+
+            self._cache[cache_key] = projects
+            self.logger.info(f"Fetched {len(projects)} GitHub projects for {self.username}")
+            return projects
+
+        except requests.RequestException as e:
+            self.logger.error(f"Error fetching GitHub repos for {self.username}: {e}")
+            return []
+        except Exception as e:
+            self.logger.error(f"Unexpected error fetching GitHub repos: {e}")
+            return []
+
+    def get_featured_projects(self, min_stars: int = 0, languages: Optional[List[str]] = None) -> List[GitHubProject]:
+        """
+        Get featured projects based on criteria
+
+        Args:
+            min_stars: Minimum star count
+            languages: List of programming languages to filter by
+
+        Returns:
+            Filtered list of projects
+        """
+        projects = self.fetch_user_repos()
+
+        filtered = []
+        for project in projects:
+            if project.stars >= min_stars:
+                if languages and project.language not in languages:
+                    continue
+                filtered.append(project)
+
+        return filtered
+
+    def clear_cache(self):
+        """Clear the GitHub cache"""
+        self._cache.clear()
+        self.logger.info("GitHub cache cleared")
 
 
 # Global instances for backward compatibility

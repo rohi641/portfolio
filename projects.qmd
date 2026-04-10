@@ -29,6 +29,23 @@ You can add more projects and visualizations here.
 - **Technologies**: [Technologies used]
 - **Repository**: [GitHub link]
 
+## GitHub Projects
+
+Below are my featured GitHub projects. These are the public repositories currently visible on my GitHub profile.
+
+### Portfolio Website
+- **Technologies**: Quarto, Shiny for Python, HTML/CSS
+- **Description**: Personal portfolio website with interactive dashboards and project showcase
+- **Repository**: https://github.com/rohi641/portfolio
+
+### Simplex Method Optimization
+- **Technologies**: Python, NumPy
+- **Description**: Optimization toolkit demonstrating simplex algorithm implementation for linear programming
+- **Repository**: https://github.com/rohi641/simplex-method---optimization
+
+### More Projects
+- See more repositories on my GitHub profile: https://github.com/rohi641
+
 ---
 
 All projects showcase interactive Python applications deployed on Posit Cloud and integrated with this Quarto website.

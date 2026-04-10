@@ -6,9 +6,11 @@ A modern portfolio website built with [Quarto](https://quarto.org) and interacti
 
 - **Professional Website**: Built with Quarto for fast, responsive documentation
 - **Interactive Dashboards**: Shiny for Python applications for data exploration and visualization
+- **GitHub Integration**: Automatically display your GitHub repositories on the projects page
 - **Live Deployment**: Hosted on Posit Cloud with automatic deployment from Git
 - **Version Control**: All code synced to GitHub for collaboration and tracking
 - **Modern Design**: Responsive UI with dark mode support and interactive charts
+- **OOP Architecture**: Object-oriented design for maintainable and scalable code
 
 ## 📁 Project Structure
 
@@ -17,16 +19,17 @@ portfolio-1/
 ├── _quarto.yml              # Quarto configuration
 ├── index.qmd                # Home page
 ├── about.qmd                # About page
-├── projects.qmd             # Projects showcase
-├── styles.css               # Custom styling
+├── projects.qmd             # Projects showcase with GitHub integration
+├── styles.css               # Custom styling with GitHub project cards
 │
-├── shiny-apps/              # Interactive applications
+├── shiny-apps/              # Interactive applications (OOP architecture)
+│   ├── utils.py             # Shared utilities: DataManager, AnalyticsEngine, GitHubProjectManager
 │   ├── data-explorer/       # Data exploration dashboard
-│   │   ├── app.py          # Main Shiny application
+│   │   ├── app.py          # OOP-based Shiny application
 │   │   └── requirements.txt # Python dependencies
 │   │
 │   └── analytics-dashboard/ # Analytics and KPI tracking
-│       ├── app.py          # Main Shiny application
+│       ├── app.py          # OOP-based Shiny application
 │       └── requirements.txt # Python dependencies
 │
 ├── blog/                    # Blog posts
@@ -36,6 +39,8 @@ portfolio-1/
 │   └── sample_data.csv     # Example data
 │
 ├── requirements.txt         # Project-wide dependencies
+├── test_github.py          # GitHub integration test script
+├── setup.py                # OOP-based setup utilities
 ├── DEPLOYMENT.md           # Deployment instructions
 └── README.md              # This file
 ```
@@ -80,7 +85,27 @@ portfolio-1/
    shiny run app.py
    ```
 
-## 📱 Applications
+## � GitHub Integration Setup
+
+To automatically display your GitHub projects on the Projects page:
+
+1. **Update your GitHub username** in `projects.qmd`:
+   ```python
+   github_username = "rohi641"  # Replace with your username
+   ```
+
+2. **Optional: Add GitHub token** for higher API rate limits:
+   - Create a personal access token at: https://github.com/settings/tokens
+   - Add it to the code: `GitHubProjectManager(username, token="your_token_here")`
+
+3. **Test the integration**:
+   ```bash
+   python test_github.py
+   ```
+
+The Projects page will automatically fetch and display your public repositories with descriptions, languages, star counts, and last update information.
+
+## �📱 Applications
 
 ### Data Explorer
 - **Location**: `/shiny-apps/data-explorer/`
@@ -129,6 +154,13 @@ Deploy your apps and website to Posit Cloud:
 - **Pandas**: Data manipulation and analysis
 - **NumPy**: Numerical computing
 - **Scikit-learn**: Machine learning utilities
+- **Requests**: HTTP library for GitHub API integration
+
+### Architecture & Design
+- **Object-Oriented Programming**: Modular classes for DataManager, AnalyticsEngine, GitHubProjectManager
+- **Separation of Concerns**: UI, Logic, and Data layers in Shiny apps
+- **Error Handling**: Comprehensive logging and graceful failure handling
+- **Caching**: Data and API response caching for performance
 
 ### Deployment & DevOps
 - **Posit Cloud**: Hosting and deployment platform
