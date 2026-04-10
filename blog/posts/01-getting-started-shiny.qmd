@@ -1,0 +1,23 @@
+---
+title: "Getting Started with Shiny for Python"
+author: "You"
+date: "2024-01-01"
+categories: [Shiny, Python, Visualization]
+---
+
+# Getting Started with Shiny for Python
+
+Shiny for Python makes it easy to build interactive web applications directly from Python code. 
+
+## Why Shiny for Python?
+
+- **No JavaScript Required** - Write everything in Python
+- **Reactive Programming** - Automatic updates when inputs change
+- **Beautiful UI** - Built-in themes and components
+- **Easy Deployment** - Deploy to Posit Cloud with one click
+
+## Your First Shiny App
+
+Here's a simple example structure...
+
+[Continue your blog post]

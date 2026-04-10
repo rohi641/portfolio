@@ -1,0 +1,44 @@
+---
+title: "About Me"
+---
+
+# About Me
+
+I'm a data scientist and developer passionate about building interactive data applications and sharing insights through visualization.
+
+## Skills
+
+### Data Science & Analysis
+- Python (pandas, numpy, scikit-learn)
+- Data exploration and visualization
+- Statistical analysis
+- Machine learning
+
+### Web Technologies
+- Quarto for reproducible documents
+- Shiny for Python for interactive applications
+- Full-stack development
+- Cloud deployment (Posit Cloud)
+
+### Languages
+- Python
+- SQL
+- HTML/CSS/JavaScript
+- R (Quarto compatibility)
+
+## Experience
+
+I have experience building:
+- Interactive dashboards and analytics applications
+- Data analysis pipelines
+- Machine learning models
+- Documentation and technical writing
+- Responsive web applications
+
+## Education & Certifications
+
+[Add your education details here]
+
+## Connect
+
+Feel free to reach out to me on [GitHub](https://github.com) or [LinkedIn](https://linkedin.com).

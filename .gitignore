@@ -1,0 +1,65 @@
+# Python Environment
+venv/
+env/
+ENV/
+.venv
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Quarto
+_site/
+_freeze/
+.quarto/
+
+# Shiny
+.shiny/
+*.ndjson
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Data files (optional - uncomment if storing large data files)
+# data/*.csv
+# data/*.xlsx
+# data/*.parquet
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

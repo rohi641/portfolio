@@ -1,0 +1,34 @@
+---
+title: "Projects"
+---
+
+# My Projects
+
+## Interactive Dashboards
+
+### Data Explorer
+An interactive Shiny application for exploring and analyzing datasets.
+
+- **Technologies**: Shiny for Python, Pandas, Plotly
+- **Features**: Data filtering, aggregation, and interactive visualizations
+- **Link**: [https://your-posit-cloud-url/data-explorer](https://your-posit-cloud-url/data-explorer)
+
+### Analytics Dashboard
+Real-time analytics and metrics dashboard for monitoring key performance indicators.
+
+- **Technologies**: Shiny for Python, SQLAlchemy, NumPy
+- **Features**: Live data updates, trend analysis, KPI tracking
+- **Link**: [https://your-posit-cloud-url/analytics](https://your-posit-cloud-url/analytics)
+
+## Data Analysis & Visualization
+
+### Project Template
+You can add more projects and visualizations here.
+
+- **Description**: [Add description]
+- **Technologies**: [Technologies used]
+- **Repository**: [GitHub link]
+
+---
+
+All projects showcase interactive Python applications deployed on Posit Cloud and integrated with this Quarto website.

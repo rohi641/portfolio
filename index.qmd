@@ -1,0 +1,31 @@
+---
+title: "Welcome to My Portfolio"
+subtitle: "Data Science | Data Visualization | Python Development"
+---
+
+# Hello! 👋
+
+Welcome to my portfolio website. This site showcases my projects, visualizations, and insights into data science and analytics.
+
+## Featured Projects
+
+I work with modern data science tools including:
+
+- **Quarto** - For reproducible documents and websites
+- **Shiny for Python** - For interactive web applications  
+- **Data Analysis** - Using pandas, numpy, and scientific Python stack
+- **Visualization** - Interactive dashboards and charts
+
+## Featured Visualizations
+
+Explore my interactive Shiny applications built with Python:
+
+- [Data Explorer](#) - Interactive data exploration dashboard
+- [Analytics Dashboard](#) - Real-time analytics and metrics
+- [Interactive Charts](#) - Dynamic visualization examples
+
+## About This Site
+
+This portfolio is built with Quarto and Shiny for Python, deployed on Posit Cloud. All code is version-controlled on GitHub.
+
+[Learn more about me →](about.qmd)
