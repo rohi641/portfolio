@@ -280,3 +280,6 @@ class AnalyticsDashboardApp:
 if __name__ == "__main__":
     dashboard_app = AnalyticsDashboardApp()
     dashboard_app.app.run()
+
+# Backward compatibility: expose app variable for Shiny CLI
+app = AnalyticsDashboardApp().app

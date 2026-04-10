@@ -246,3 +246,6 @@ class DataExplorerApp:
 if __name__ == "__main__":
     explorer_app = DataExplorerApp()
     explorer_app.app.run()
+
+# Backward compatibility: expose app variable for Shiny CLI
+app = DataExplorerApp().app
