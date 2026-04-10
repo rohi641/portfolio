@@ -63,3 +63,6 @@ build/
 *.tmp
 *.temp
 .cache/
+
+/.quarto/
+**/*.quarto_ipynb

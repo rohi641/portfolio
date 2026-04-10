@@ -21,9 +21,6 @@ website:
         href: "https://github.com"
       - icon: linkedin
         href: "https://linkedin.com"
-  footer:
-    left: "Built with [Quarto](https://quarto.org) and [Shiny for Python](https://shiny.posit.co/py/)"
-    right: "© 2024 Portfolio"
   page-navigation: true
 
 format:
@@ -35,3 +32,6 @@ format:
     toc: true
     code-fold: false
     code-tools: true
+    page-footer:
+      left: "Built with [Quarto](https://quarto.org) and [Shiny for Python](https://shiny.posit.co/py/)"
+      right: "© 2024 Portfolio"
