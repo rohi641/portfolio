@@ -28,28 +28,25 @@ app_ui = ui.page_fluid(
             ui.input_numeric(
                 "min_value",
                 "Minimum Value:",
-                value=df["Value"].min(),
-                min=df["Value"].min(),
-                max=df["Value"].max()
+                value=int(df["Value"].min()),
+                min=int(df["Value"].min()),
+                max=int(df["Value"].max())
             ),
             ui.input_checkbox("show_table", "Show Data Table", value=True),
         ),
         
-        ui.navset_tab(
-            ui.nav(
+        ui.navset_card_tab(
+            ui.nav_panel(
                 "Visualization",
-                ui.output_plot("plot"),
-                class_="p-3"
+                ui.output_plot("plot")
             ),
-            ui.nav(
+            ui.nav_panel(
                 "Data Table",
-                ui.output_table("table"),
-                class_="p-3"
+                ui.output_table("table")
             ),
-            ui.nav(
+            ui.nav_panel(
                 "Summary",
-                ui.output_text("summary"),
-                class_="p-3"
+                ui.output_text("summary")
             ),
         )
     )

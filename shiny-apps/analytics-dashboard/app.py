@@ -39,26 +39,23 @@ app_ui = ui.page_fluid(
             ),
         ),
         
-        ui.navset_tab(
-            ui.nav(
+        ui.navset_card_tab(
+            ui.nav_panel(
                 "KPI Summary",
                 ui.layout_columns(
                     ui.value_box("Total Revenue", ui.output_text("kpi_revenue"), theme="primary"),
                     ui.value_box("Total Users", ui.output_text("kpi_users"), theme="info"),
                     ui.value_box("Conversion Rate", ui.output_text("kpi_conversion"), theme="success"),
                     cols=3
-                ),
-                class_="p-3"
+                )
             ),
-            ui.nav(
+            ui.nav_panel(
                 "Trends",
-                ui.output_plot("trend_plot"),
-                class_="p-3"
+                ui.output_plot("trend_plot")
             ),
-            ui.nav(
+            ui.nav_panel(
                 "Metrics Comparison",
-                ui.output_plot("comparison_plot"),
-                class_="p-3"
+                ui.output_plot("comparison_plot")
             ),
         )
     )

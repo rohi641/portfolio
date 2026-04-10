@@ -1,6 +1,3 @@
-# Quarto and Website Requirements
-quarto>=1.4.0
-
 # Shiny for Python
 shiny>=1.0.0
 
